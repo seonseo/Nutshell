@@ -65,6 +65,11 @@ make fclean   # remove objects + binary
 make re       # rebuild from scratch
 ```
 
+## Known limitations
+
+- **Quoted heredoc delimiters.** A quoted delimiter such as `E"O"F` is matched as `EOF`, but variables in the heredoc body still expand. For example, with `VALUE=expanded`, a body line containing `$VALUE` prints `expanded` where Bash prints the literal `$VALUE`. [#31](https://github.com/seonseo/Nutshell/issues/31)
+- **Negative overflow in `exit`.** On macOS with a 64-bit `long`, `exit -9223372036854775809` returns status `0` where Bash reports a numeric argument error. [#35](https://github.com/seonseo/Nutshell/issues/35)
+
 ## Authors
 
 - **damin**
