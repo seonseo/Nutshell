@@ -5,10 +5,12 @@ CFLAGS = -Wall -Wextra -Werror
 
 HEADER_FLAGS	=	-Iincludes
 LIBFT_FLAGS		=	-Lsources/libft -lft
-RL_FLAG			=	-lreadline -L${HOME}/.brew/opt/readline/lib
-RL_INCLUDES		=	-I${HOME}/.brew/opt/readline/include
-# RL_FLAG		=	-lreadline -L/opt/homebrew/opt/readline/lib
-# RL_INCLUDES	=	-I/opt/homebrew/opt/readline/include
+
+ifeq ($(origin READLINE_PREFIX), undefined)
+READLINE_PREFIX := $(shell brew --prefix readline 2>/dev/null)
+endif
+RL_FLAG			=	$(if $(READLINE_PREFIX),-L"$(READLINE_PREFIX)/lib") -lreadline
+RL_INCLUDES		=	$(if $(READLINE_PREFIX),-I"$(READLINE_PREFIX)/include")
 
 LIBFT			=	$(LIBFT_DIR)libft.a
 LIBFT_HEADER	=	$(addprefix $(LIBFT_DIR), libft.h ft_printf.h get_next_line.h)

@@ -38,14 +38,12 @@ static int	no_numeric_err_exit(char **argv)
 
 int	exec_exit(char **argv, t_shell_ctx *shell_ctx)
 {
-	long	exit_num;
-
 	restore_stdfd(shell_ctx);
 	restore_echoctl(&(shell_ctx->old_term), shell_ctx->stdfd[0]);
 	if (argv[1])
 	{
 		errno = 0;
-		exit_num = ft_strtol(argv[1], NULL, 10);
+		ft_strtol(argv[1], NULL, 10);
 		if (is_non_numeric(argv[1]) || errno == ERANGE)
 			no_numeric_err_exit(argv);
 		if (argv[2])
@@ -67,12 +65,10 @@ int	exec_exit(char **argv, t_shell_ctx *shell_ctx)
 
 int	exec_exit_in_process(char **argv, t_shell_ctx *shell_ctx)
 {
-	long	exit_num;
-
 	if (argv[1])
 	{
 		errno = 0;
-		exit_num = ft_strtol(argv[1], NULL, 10);
+		ft_strtol(argv[1], NULL, 10);
 		if (is_non_numeric(argv[1]) || errno == ERANGE)
 			no_numeric_err_exit(argv);
 		if (argv[2])
